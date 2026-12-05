@@ -1,0 +1,21 @@
+name: GitHub Classroom Workflow
+
+on:
+  - push
+  - workflow_dispatch
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: ubuntu-latest
+    # The push that creates a repository from this template is run 1.
+    # Skip it so autograding does not fail before the student changes anything.
+    if: github.actor != 'github-classroom[bot]' && (github.event_name == 'workflow_dispatch' || github.run_number != 1)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: education/autograding@v1
